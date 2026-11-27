@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Score — Black Friday 2026, ranked by how real the deal is</title>
+<meta name="description" content="Twenty Black Friday and Cyber Monday deals, checked on 27 Nov 2026 and ranked by a transparent Deal Score. Every price read at the store or in a roundup that named it.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">BLACK FRIDAY &middot; CYBER MONDAY &middot; 27 NOV 2026</p>
+    <h1>Deal Score</h1>
+    <p class="tagline">Twenty real deals, checked today and ranked by how much of a deal they actually are &mdash; not by how loud the red sticker is.</p>
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </div>
+</header>
+
+<section class="hero" id="hero" aria-label="Best deal right now"></section>
+
+<div class="toolbar" id="toolbar">
+  <div class="toolbar-inner">
+    <label class="search-box">
+      <span class="visually-hidden">Search deals</span>
+      <input id="search" type="search" placeholder="Search a product, brand or store&hellip;" autocomplete="off">
+    </label>
+    <label class="filter">
+      <span>Category</span>
+      <select id="category" aria-label="Filter by category"></select>
+    </label>
+    <label class="filter">
+      <span>Store</span>
+      <select id="store" aria-label="Filter by store"></select>
+    </label>
+    <label class="filter">
+      <span>Discount</span>
+      <select id="discount" aria-label="Filter by discount">
+        <option value="0">Any discount</option>
+        <option value="25">25% off or more</option>
+        <option value="40">40% off or more</option>
+        <option value="50">50% off or more</option>
+      </select>
+    </label>
+    <label class="filter">
+      <span>Sort by</span>
+      <select id="sort" aria-label="Sort deals">
+        <option value="score">Deal Score (best first)</option>
+        <option value="discount">Biggest discount</option>
+        <option value="savings">Biggest saving ($)</option>
+        <option value="price">Lowest price</option>
+      </select>
+    </label>
+  </div>
+</div>
+
+<main>
+  <p class="result-count" id="resultCount" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No deals match those filters. Try clearing the search or lowering the discount bar.</p>
+</main>
+
+<section class="method">
+  <h2>How the Deal Score works</h2>
+  <p>Every deal gets a score from 0 to 98, computed the same way from its own numbers &mdash; no hand-picked winners:</p>
+  <p class="formula"><code>score = 0.65 &times; discount% + 0.35 &times; min(100, dollars saved &divide; 2) + verdict bonus</code></p>
+  <p>The verdict bonus is +18 for a <strong>New low</strong>, +10 for a <strong>Strong price</strong>, +4 for a <strong>Fair price</strong> and 0 for a <strong>Modest cut</strong>. A score of 80+ is excellent, 65&ndash;79 great, 50&ndash;64 good, 35&ndash;49 fair, under 35 weak. The score rewards a deep cut and a big dollar saving; it punishes a &ldquo;sale&rdquo; that barely moves the price, like the Switch 2 bundle&rsquo;s 9%.</p>
+  <h2>How each price was checked</h2>
+  <p>Every price on this page was read on <strong>27 November 2026</strong> from the named store&rsquo;s own listing or from a deals roundup that named the store. Each deal card names its source and the time it was checked. Store links go to the store&rsquo;s search for that exact product, so you can confirm the price yourself before you pay. Prices move fast on Black Friday &mdash; check the price in your cart.</p>
+  <h2>What the verdicts mean</h2>
+  <ul>
+    <li><span class="badge badge-new-low">New low</span> &mdash; the lowest price reported anywhere this season.</li>
+    <li><span class="badge badge-strong">Strong price</span> &mdash; a deep cut on a price that rarely falls this far.</li>
+    <li><span class="badge badge-fair">Fair price</span> &mdash; a genuine saving, in line with what this product usually does on sale.</li>
+    <li><span class="badge badge-modest">Modest cut</span> &mdash; a real discount, but a small one. Buy it because you want it, not because it is cheap.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Deal Score &mdash; an independent Black Friday deal finder. Not affiliated with Amazon, Best Buy, Walmart, Target, or any brand named here. Prices checked 27 Nov 2026, 17:55 WIB; they change by the hour.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
